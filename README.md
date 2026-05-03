@@ -1,16 +1,16 @@
 # go-ecoledirecte
 
-Go client library and CLI for the [EcoleDirecte](https://www.ecoledirecte.com) API.
+Bibliothèque cliente Go et CLI pour l'API [EcoleDirecte](https://www.ecoledirecte.com).
 
-Port of [hacf-fr/ecoledirecte_api](https://github.com/hacf-fr/ecoledirecte_api).
+Portage de [hacf-fr/ecoledirecte_api](https://github.com/hacf-fr/ecoledirecte_api).
 
-## Install
+## Installation
 
 ```bash
 go install github.com/EpicGauss/go-ecoledirecte/cmd/ed@latest
 ```
 
-Or build from source:
+Ou compilation depuis les sources :
 
 ```bash
 git clone https://github.com/EpicGauss/go-ecoledirecte
@@ -18,25 +18,38 @@ cd go-ecoledirecte
 go build -o ed ./cmd/ed
 ```
 
-## Configuration
+## Démarrage rapide
 
-Create a `.env` file in the current directory or in `~/.ecoledirecte/`:
+Avant toute chose, suivez ces deux étapes dans l'ordre :
+
+### 1. Créer le fichier `.env` avec vos identifiants
+
+Dans le répertoire courant ou dans `~/.ecoledirecte/` :
 
 ```env
 ED_USERNAME=votre_identifiant
 ED_PASSWORD=votre_mot_de_passe
 ```
 
-### MFA
+### 2. Construire le fichier `qcm.json` avec la commande `auth`
 
-If your account uses security questions, the first login will save all possible answers to `qcm.json` (in `./` or `~/.ecoledirecte/`). Edit the file to keep only the correct answer for each question, then re-run.
+Si votre compte utilise des questions de sécurité (MFA), exécutez :
 
-## Usage
+```bash
+ed auth
+```
+
+La commande tente l'authentification jusqu'à 5 fois et, à chaque question MFA inconnue, affiche les choix possibles et vous demande de saisir le numéro de la bonne réponse. Le fichier `qcm.json` (dans `./` ou `~/.ecoledirecte/`) est construit progressivement jusqu'à ce que toutes les questions soient résolues.
+
+Une fois ces deux étapes faites, vous pouvez utiliser n'importe quelle autre commande.
+
+## Utilisation
 
 ```
-ed [command] [flags]
+ed [commande] [flags]
 
-Commands:
+Commandes :
+  auth            Construit qcm.json en répondant interactivement aux questions MFA
   eleves          Lister les élèves du compte
   devoirs         Afficher les devoirs à faire
   emploidutemps   Afficher l'emploi du temps
@@ -44,19 +57,19 @@ Commands:
   messages        Afficher les messages reçus
 ```
 
-All commands accept `--eleve <ID>` to target a specific student. If omitted, the first student on the account is used automatically.
+Toutes les commandes acceptent `--eleve <ID>` pour cibler un élève précis. Si l'option est omise, le premier élève du compte est utilisé automatiquement.
 
 ```bash
 ed eleves
 ed devoirs
 ed emploidutemps
-ed emploidutemps --jours 14   # or -j 14
+ed emploidutemps --jours 14   # ou -j 14
 ed notes
 ed messages
-ed messages --famille <ID>    # use family account instead of student
+ed messages --famille <ID>    # utilise le compte famille au lieu de l'élève
 ```
 
-## Library
+## Bibliothèque
 
 ```go
 import ecoledirecte "github.com/EpicGauss/go-ecoledirecte"
