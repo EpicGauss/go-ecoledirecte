@@ -1,2 +1,4 @@
 .env
 qcm.json
+# Added by goreleaser init:
+dist/
